@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 900px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); background-color: white; font-family: 'Helvetica Neue', sans-serif; padding: 40px; color: #333;">
+    <h1 style="font-size: 36px; margin-bottom: 5px;">{{ name }}</h1>
+    <p style="font-size: 16px; color: #666;">{{ email }} | {{ phone }}</p>
+
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #ccc;">
+
+    <!-- ✅ Career Summary -->
+    <h2 style="font-size: 20px; color: #444;">Career Summary</h2>
+    <p style="margin-left: 15px; margin-bottom: 20px;">{{ summary }}</p>
+
+    <h2 style="font-size: 20px; color: #444;">Education</h2>
+    <p style="margin-left: 15px;">{{ education }}</p>
+
+    <h2 style="font-size: 20px; color: #444;">Skills</h2>
+    <p style="margin-left: 15px;">{{ skills }}</p>
+
+    <h2 style="font-size: 20px; color: #444;">Experience</h2>
+    <p style="margin-left: 15px;">{{ experience }}</p>
+</div>
+{% endblock %}

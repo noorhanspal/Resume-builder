@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="template2-container" style="background: #fdfdfd; padding: 40px; max-width: 750px; margin: 60px auto; border-radius: 20px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15); font-family: 'Segoe UI', sans-serif; color: #2d2d2d;">
+    <h1 style="font-size: 34px; text-align: center; color: #d63384; margin-bottom: 20px;">{{ name }}</h1>
+
+    <div style="text-align: center; margin-bottom: 30px; flex-wrap: wrap;">
+        <span style="margin-right: 20px; display: inline-block; margin-bottom: 8px;"><strong>Email:</strong> {{ email }}</span>
+        <span style="display: inline-block;"><strong>Phone:</strong> {{ phone }}</span>
+    </div>
+
+    <!-- ✅ Career Summary Section -->
+    <section style="margin-bottom: 30px;">
+        <h2 style="color: #6f42c1; font-size: 22px; border-bottom: 2px solid #f0f0f0; padding-bottom: 8px;">📄 Career Summary</h2>
+        <p style="margin-top: 10px;">{{ summary }}</p>
+    </section>
+
+    <section style="margin-bottom: 30px;">
+        <h2 style="color: #6f42c1; font-size: 22px; border-bottom: 2px solid #f0f0f0; padding-bottom: 8px;">🎓 Education</h2>
+        <p style="margin-top: 10px;">{{ education }}</p>
+    </section>
+
+    <section style="margin-bottom: 30px;">
+        <h2 style="color: #6f42c1; font-size: 22px; border-bottom: 2px solid #f0f0f0; padding-bottom: 8px;">🛠 Skills</h2>
+        <ul style="margin-top: 10px; padding-left: 20px;">
+            {% for skill in skills.split(',') %}
+                <li>{{ skill.strip() }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section>
+        <h2 style="color: #6f42c1; font-size: 22px; border-bottom: 2px solid #f0f0f0; padding-bottom: 8px;">💼 Experience</h2>
+        <p style="margin-top: 10px;">{{ experience }}</p>
+    </section>
+</div>
+{% endblock %}

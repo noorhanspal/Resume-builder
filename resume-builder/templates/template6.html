@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div style="max-width: 900px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border-radius: 12px; overflow: hidden; font-family: 'Poppins', sans-serif;">
+        <div style="background: linear-gradient(135deg, #3f51b5, #5c6bc0); color: white; padding: 30px; text-align: center;">
+            <h1 style="margin: 0; font-size: 32px;">{{ name }}</h1>
+            <p style="margin: 5px 0 0;">Aspiring Professional</p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap;">
+            <!-- Sidebar -->
+            <div style="width: 100%; max-width: 300px; background-color: #f1f1f1; padding: 25px; color: #333;">
+                <p><strong>📞</strong> {{ phone }}</p>
+                <p><strong>📧</strong> {{ email }}</p>
+                <p><strong>📍</strong> City, ZIP</p>
+                <p><strong>🌐</strong> www.yoursite.com</p>
+
+                <hr style="border: none; border-top: 1px solid #ccc; margin: 20px 0;">
+
+                <h3 style="margin-bottom: 10px;">Skills</h3>
+                <ul style="padding-left: 20px; margin: 0;">
+                    {% for skill in skills.split(",") %}
+                    <li style="margin-bottom: 6px;">{{ skill.strip() }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Main content -->
+            <div style="flex: 1; background-color: #fafafa; padding: 30px;">
+                <h2 style="color: #3f51b5; border-bottom: 2px solid #e0e0e0; padding-bottom: 5px;">Career Summary</h2>
+                <p style="margin-bottom: 20px;">{{ summary }}</p>
+
+                <h2 style="color: #3f51b5; border-bottom: 2px solid #e0e0e0; padding-bottom: 5px;">Work Experience</h2>
+                <p style="margin-bottom: 20px;">{{ experience }}</p>
+
+                <h2 style="color: #3f51b5; border-bottom: 2px solid #e0e0e0; padding-bottom: 5px;">Education</h2>
+                <p>{{ education }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

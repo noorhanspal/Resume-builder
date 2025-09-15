@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #ffd6f5);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.2); /* transparent white */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+        h1 {
+            text-align: center;
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 2px solid #f4c2d7;
+            border-radius: 10px;
+            background-color: #fff0f5;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background-color: #d63384;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #c2185b;
+        }
+        video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+    object-fit: cover;
+    filter: blur(8px) brightness(0.7); /* soft blur and dim for clarity */
+}
+
+    </style>
+</head>
+<body>
+   <video autoplay muted loop>
+  <source src="{{ url_for('static', filename='bgvideo.mp4') }}" type="video/mp4">
+</video>
+
+
+    <div class="container">
+        <h1>Resume Builder</h1>
+        <form action="/generate" method="POST">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" required>
+
+            <label for="summary">Career Summary</label>
+            <textarea id="summary" name="summary" rows="4" required></textarea>
+
+            <label for="skills">Skills (comma-separated)</label>
+            <textarea id="skills" name="skills" rows="3" required></textarea>
+
+            <label for="education">Education</label>
+            <textarea id="education" name="education" rows="3" required></textarea>
+
+            <label for="experience">Experience</label>
+            <textarea id="experience" name="experience" rows="3" required></textarea>
+            <div class="form-group">
+  <label for="template">Choose Resume Template:</label>
+  <select name="template" id="template" required>
+    <option value="template1.html">Classic Template</option>
+    <option value="template2.html">Modern Template</option>
+    <option value="template3.html">Template 3 - Creative</option>
+    <option value="template4.html">Template 4 - Minimalist</option>
+    <option value="template5.html">Template 5 (Clean)</option>
+<option value="template6.html">Template 6 (Elegant)</option>
+<option value="template7.html">Template 7 (Modern Dark)</option>
+
+  </select>
+  <label>
+  <input type="checkbox" name="use_ai"> Generate resume content with AI
+</label>
+
+</div>
+
+            <button type="submit">Generate Resume</button>
+            
+
+        </form>
+    </div>
+</body>
+</html>

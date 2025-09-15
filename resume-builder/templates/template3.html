@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 900px; margin: auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; min-height: 600px; font-family: 'Segoe UI', sans-serif;">
+
+    <!-- Left Sidebar -->
+    <div style="background-color: #2c3e50; color: white; width: 30%; padding: 20px;">
+        <h1 style="font-size: 28px;">{{ name }}</h1>
+        <p><strong>Email:</strong> {{ email }}</p>
+        <p><strong>Phone:</strong> {{ phone }}</p>
+    </div>
+
+    <!-- Right Content -->
+    <div style="background-color: white; padding: 30px; width: 70%;">
+
+        <!-- ✅ Career Summary -->
+        <h2 style="border-bottom: 2px solid #3498db;">Career Summary</h2>
+        <p style="margin-bottom: 20px;">{{ summary }}</p>
+
+        <h2 style="border-bottom: 2px solid #3498db;">Education</h2>
+        <p>{{ education }}</p>
+
+        <h2 style="border-bottom: 2px solid #3498db;">Skills</h2>
+        <p>{{ skills }}</p>
+
+        <h2 style="border-bottom: 2px solid #3498db;">Experience</h2>
+        <p>{{ experience }}</p>
+    </div>
+
+</div>
+{% endblock %}
+
+

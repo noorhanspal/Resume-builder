@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="template1-container" style="background: #ffffff; padding: 40px; max-width: 750px; margin: 60px auto; border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); font-family: 'Georgia', serif; color: #333;">
+    <h1 style="text-align: center; color: #2c3e50; font-size: 32px; margin-bottom: 20px;">{{ name }}</h1>
+    
+    <hr style="border-top: 2px solid #ccc; margin-bottom: 30px;">
+
+    <p><strong>Email:</strong> {{ email }}</p>
+    <p><strong>Phone:</strong> {{ phone }}</p>
+
+    <!-- 🟣 Career Summary Section -->
+    <h2 style="color: #2c3e50; margin-top: 30px;">Career Summary</h2>
+    <p>{{ summary }}</p>
+
+    <h2 style="color: #2c3e50; margin-top: 30px;">Education</h2>
+    <p>{{ education }}</p>
+
+    <h2 style="color: #2c3e50; margin-top: 30px;">Skills</h2>
+    <ul style="padding-left: 20px;">
+        {% for skill in skills.split(',') %}
+            <li>{{ skill.strip() }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2 style="color: #2c3e50; margin-top: 30px;">Experience</h2>
+    <p>{{ experience }}</p>
+</div>
+{% endblock %}

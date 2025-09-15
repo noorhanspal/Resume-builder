@@ -1,0 +1,28 @@
+<!-- base.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-blur"></div>
+
+    {% block content %}
+    <!-- Har template ka content yahan insert hoga -->
+    {% endblock %}
+
+    {% if show_button %}
+    <form action="/download" method="post">
+        <input type="hidden" name="name" value="{{ name }}">
+        <input type="hidden" name="email" value="{{ email }}">
+        <input type="hidden" name="phone" value="{{ phone }}">
+        <input type="hidden" name="education" value="{{ education }}">
+        <input type="hidden" name="skills" value="{{ skills }}">
+        <input type="hidden" name="experience" value="{{ experience }}">
+        <input type="hidden" name="template" value="{{ template }}">
+        <button type="submit" class="download-btn">Download Resume as PDF</button>
+    </form>
+    {% endif %}
+</body>
+</html>

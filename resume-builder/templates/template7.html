@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div style="max-width: 900px; margin: 0 auto; background-color: white; box-shadow: 0 0 15px rgba(0,0,0,0.2); border-radius: 10px; overflow: hidden; font-family: 'Segoe UI', sans-serif;">
+        <div style="background-color: #2c3e50; color: white; padding: 20px; text-align: center;">
+            <h1 style="margin: 0; font-size: 32px; color: #ecf0f1;">{{ name }}</h1>
+            <p style="margin: 0; font-size: 16px;">Your Designation</p>
+        </div>
+
+        <div style="display: flex;">
+            <div style="width: 35%; background-color: #34495e; color: white; padding: 20px;">
+                <p><strong>📞</strong> {{ phone }}</p>
+                <p><strong>📍</strong> Address, City, ZIP</p>
+                <p><strong>📧</strong> {{ email }}</p>
+                <p><strong>🌐</strong> www.yourwebsite.com</p>
+
+                <hr style="border: 1px solid #7f8c8d;">
+
+                <h3 style="text-align: center; margin-top: 20px;">SKILLS</h3>
+                <ul style="padding-left: 20px;">
+                    {% for skill in skills.split(",") %}
+                    <li>{{ skill.strip() }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div style="width: 65%; background-color: #f4f4f4; padding: 25px;">
+
+                <!-- ✅ Career Summary Section -->
+                <h2 style="color: #2c3e50; border-bottom: 2px solid #2c3e50;">CAREER SUMMARY</h2>
+                <p>{{ summary }}</p>
+
+                <h2 style="color: #2c3e50; border-bottom: 2px solid #2c3e50;">ABOUT ME</h2>
+                <p>{{ experience }}</p>
+
+                <h2 style="color: #2c3e50; border-bottom: 2px solid #2c3e50;">WORK EXPERIENCE</h2>
+                <p>{{ experience }}</p>
+
+                <h2 style="color: #2c3e50; border-bottom: 2px solid #2c3e50;">EDUCATION</h2>
+                <p>{{ education }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
